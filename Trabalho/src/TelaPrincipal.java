@@ -1,12 +1,7 @@
-package Trabalho.src;
-
-import Trabalho.src.exceptions.CampoVazioException;
-import Trabalho.src.model.Filme;
-import Trabalho.src.model.Item;
-import Trabalho.src.model.Livro;
-import Trabalho.src.service.GerenciadorItens;
 
 import javax.swing.*;
+
+
 import java.awt.*;
 import java.io.File;
 import java.util.List;
@@ -16,9 +11,7 @@ public class TelaPrincipal extends JFrame {
     // Gerenciador da lógica de negócio
     private final GerenciadorItens gerenciador;
 
-    // Defina aqui a "cor exclusiva do aluno"
-    // Exemplos: new Color(60, 90, 180) -> Azul
-    //           new Color(0, 102, 102) -> Verde escuro
+
     private final Color COR_PRINCIPAL = new Color(192, 141, 167); // #c08da7
     private final Color COR_TEXTO = Color.BLACK;
 
@@ -47,7 +40,7 @@ public class TelaPrincipal extends JFrame {
     }
 
     private void criarComponentes() {
-        // == PAINEL SUPERIOR (TÍTULO) ==
+        // PAINEL SUPERIOR
         JPanel painelTitulo = new JPanel();
         painelTitulo.setBackground(COR_PRINCIPAL);
         JLabel tituloLabel = new JLabel("Cadastro e Consulta");
@@ -56,7 +49,7 @@ public class TelaPrincipal extends JFrame {
         painelTitulo.add(tituloLabel);
         add(painelTitulo, BorderLayout.NORTH);
 
-        // == PAINEL ESQUERDO (FORMULÁRIO E AÇÕES) ==
+        // PAINEL ESQUERDO
         JPanel painelEsquerdo = new JPanel();
         painelEsquerdo.setLayout(new BoxLayout(painelEsquerdo, BoxLayout.Y_AXIS));
         painelEsquerdo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -74,7 +67,7 @@ public class TelaPrincipal extends JFrame {
         
         add(painelEsquerdo, BorderLayout.WEST);
 
-        // == PAINEL CENTRAL (RESULTADOS) ==
+        // PAINEL CENTRAL
         resultadoArea = new JTextArea("Resultados serão exibidos aqui...");
         resultadoArea.setEditable(false);
         resultadoArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
@@ -218,8 +211,6 @@ public class TelaPrincipal extends JFrame {
         return painel;
     }
 
-    // --- MÉTODOS DE AÇÃO ---
-
     private void adicionarItem() {
         try {
             String tipo = (String) tipoComboBox.getSelectedItem();
@@ -258,7 +249,7 @@ public class TelaPrincipal extends JFrame {
             sb.append(item.exibirDetalhes()).append("\n--------------------------------\n");
         }
         resultadoArea.setText(sb.toString());
-        resultadoArea.setCaretPosition(0); // Rola para o topo
+        resultadoArea.setCaretPosition(0); 
     }
     
     private void filtrarItens() {
@@ -334,8 +325,15 @@ public class TelaPrincipal extends JFrame {
         button.setForeground(COR_TEXTO);
         button.setFont(new Font("Arial", Font.BOLD, 12));
         button.setFocusPainted(false);
-        // Opcional: para um look mais "flat" em alguns sistemas
-        // button.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         return button;
     }
+
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            TelaPrincipal tela = new TelaPrincipal();
+            tela.setVisible(true);
+        });
+    }
+
 }

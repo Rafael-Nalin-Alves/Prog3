@@ -1,4 +1,3 @@
-package Trabalho.src;
 
 import javax.swing.SwingUtilities;
 

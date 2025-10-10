@@ -1,10 +1,5 @@
-package Trabalho.src;
 
-import Trabalho.src.exceptions.CampoVazioException;
-import Trabalho.src.model.Filme;
-import Trabalho.src.model.Item;
-import Trabalho.src.model.Livro;
-import Trabalho.src.service.GerenciadorItens;
+
 import java.util.List;
 import java.util.Map;
 
